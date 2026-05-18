@@ -177,7 +177,7 @@ section:hover{
    border-left-color: var(--col-cyan);
 }
 p,h4{
-   color: var(--col-crea );
+   color: var(--col-cream );
    
 }
 h5{
@@ -233,4 +233,13 @@ footer p{
 hr{
    border: 1px solid var(--col-cyan);
    
+}
+/*Characters grid*/
+.characters-grid{
+   display: grid;
+   grid-template-columns: 1fr 1fr;
+   gap: 10px;
+}
+article h4{
+   border-bottom: 2px solid var(--col-coral);
 }
