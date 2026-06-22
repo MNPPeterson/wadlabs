@@ -230,5 +230,68 @@ document.querySelector("#nameInput").addEventListener("input",function(event){
 
 
 });
+//case 4 - character counter
+let gtaCommentTextArea = document.querySelector("#commentInput");
+let charCountParagraph = document.querySelector("#charCount");
 
+gtaCommentTextArea.addEventListener("input",function(e){
+    
+
+    //console.log("typing...");
+    //count the number characters
+    let numberOfChars = gtaCommentTextArea.value.length;
+    charCountParagraph.textContent = "Characters: "+numberOfChars
+
+    //prevent the user from typing after 60
+    if(numberOfChars >60){
+        //prevent the default behaviour of the event
+        e.preventDefault();
+        gtaCommentTextArea.readOnly = true;
+    
+    }else{
+        //update the paragraph
+        charCountParagraph.textContent = "Characters:" +numberOfChars;
+    }
+
+
+});
+
+//case 5 - keyboard events
+let keyOutputParagraph = document.querySelector("#keyOutput");
+document.addEventListener("keydown",function(event){
+    //updating the paragraph
+    keyOutputParagraph.textContent = "You pressed :"+event.key;
+})
+
+//case 6
+let wishListInput = document.querySelector("#wishlistInput");
+let wishListButton = document.querySelector("#wishlistForm button");
+// <ul></ul>
+let wishListItems = document.querySelector("#wishlistItems");
+
+wishListButton.addEventListener("click",function(event){
+    //prevent the form from being submitted
+    event.preventDefault();
+    //read whatever is in the wishlistInput
+    let wishListInputValue = wishListInput.value;
+    //update the list if the wishlistInputValue 
+    if(wishListInputValue != ""){
+
+        //console.log(wishListInputValue)
+        let li = document.createElement("li");
+        let button = document.createElement("button");
+
+        li.textContent = wishListInputValue;
+        button.textContent = "Delete";
+
+        li.appendChild(button);
+        
+
+        //we append the list to the UL
+        wishListItems.appendChild(li);
+
+        //finally we clear what the user typed in the input field
+        wishListInput.value ="";
+    }
+})
 
